@@ -15,7 +15,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;font-family:var(--body);color:var(--ink);background:var(--mist);line-height:1.6;font-size:17px}
+body{margin:0;overflow-x:hidden;font-family:var(--body);color:var(--ink);background:var(--mist);line-height:1.6;font-size:17px}
 a{color:var(--tide);text-underline-offset:3px}
 a:hover{color:var(--deep)}
 :focus-visible{outline:3px solid var(--lagoon);outline-offset:3px;border-radius:4px}
@@ -65,9 +65,7 @@ code{background:var(--foam);padding:1px 6px;border-radius:6px;font-size:.9em}
 
 /* ===== SECTIONS ===== */
 .sec{max-width:1120px;margin:0 auto;padding:64px 24px}
-.tint{position:relative;max-width:none;background:var(--foam);padding-left:0;padding-right:0}
-.tint>*{max-width:1072px;margin-left:auto;margin-right:auto;padding-left:0}
-.tint>*:not(.divider){padding-left:24px;padding-right:24px}
+.tint{background:var(--foam);box-shadow:0 0 0 100vmax var(--foam);clip-path:inset(0 -100vmax)}
 .sec h2{font-family:var(--display);font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.15;margin:0 0 20px;color:var(--abyss)}
 .sec h3{font-family:var(--display);font-size:1.3rem;margin:0 0 6px;color:var(--deep)}
 .sec h4{margin:20px 0 6px;font-size:1rem;color:var(--deep)}
@@ -75,8 +73,8 @@ code{background:var(--foam);padding:1px 6px;border-radius:6px;font-size:.9em}
 .lead{max-width:46em;color:var(--ink-soft);font-size:1.05rem;margin:0 0 28px}
 .muted{color:var(--ink-soft)}
 .small{font-size:.9rem}
-.divider{display:block;width:100%;height:60px;fill:var(--foam);margin-bottom:-1px}
-.divider.flip{transform:scaleY(-1);margin:-1px 0 0;fill:var(--foam)}
+.divider{display:block;width:100%;height:60px;fill:var(--foam);margin:0 0 -1px}
+.divider.flip{transform:scaleY(-1);margin:-1px 0 0}
 .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:24px}
 .stat{background:#fff;border:1px solid var(--line);border-left:5px solid var(--lagoon);border-radius:var(--radius);padding:18px 20px}
 .stat b{display:block;font-family:var(--display);font-size:1.9rem;color:var(--deep);line-height:1.1}
@@ -89,8 +87,8 @@ code{background:var(--foam);padding:1px 6px;border-radius:6px;font-size:.9em}
 
 /* tabel */
 .table-wrap{overflow-x:auto;margin:12px 0}
-table{border-collapse:collapse;width:100%;min-width:480px;font-size:.95rem}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
 th{background:var(--deep);color:#fff;font-weight:600}
 th:first-child{border-top-left-radius:8px}th:last-child{border-top-right-radius:8px}
 tr.hi td{background:#e3f4f8;font-weight:600}
@@ -119,8 +117,8 @@ tr.hi td{background:#e3f4f8;font-weight:600}
 .b10{width:10%;min-width:92px;background:var(--sand);color:var(--abyss)}
 
 /* jadwal */
-.timeline{list-style:none;margin:0 auto;padding:0 24px;max-width:1072px;position:relative}
-.timeline::before{content:"";position:absolute;left:39px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--lagoon),var(--deep));border-radius:3px}
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:30px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--lagoon),var(--deep));border-radius:3px}
 .timeline li{position:relative;padding:8px 0 8px 52px}
 .timeline li::before{content:"";position:absolute;left:8px;top:22px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--tide);left:32px;margin-left:-8px}
 .timeline .row{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;align-items:center}
@@ -166,7 +164,7 @@ tr.hi td{background:#e3f4f8;font-weight:600}
 .check input:checked+span{text-decoration:line-through;opacity:.6}
 
 /* footer */
-footer{position:relative;background:var(--abyss);color:#bfe0ec;margin-top:80px;padding:70px 24px 40px}
+footer{position:relative;overflow:hidden;background:var(--abyss);color:#bfe0ec;margin-top:80px;padding:70px 24px 40px}
 .wave-foot{top:-1px;left:0;width:200%;height:70px;fill:var(--mist);transform:scaleY(-1);animation:drift 40s linear infinite}
 .foot-body{max-width:1120px;margin:0 auto;font-size:.92rem}
 
